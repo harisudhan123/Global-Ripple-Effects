@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis — Global Ripple Effects</title>
+  <meta name="description" content="Detailed cause-effect analysis of how war triggers oil supply shocks, inflation, trade disruption, and market panic across the global economy." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .analysis-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .analysis-section-header .num {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .analysis-section-header h2 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .chain-wrapper {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .fact-box {
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--neutral-700);
+      margin-top: 1rem;
+    }
+    .fact-box strong { color: var(--primary); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--neutral-200);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.6rem;
+      top: 0.3rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-item h4 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    .timeline-item p {
+      font-size: 0.83rem;
+      color: var(--neutral-500);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    .comparison-table th {
+      background: var(--neutral-100);
+      padding: 0.65rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neutral-500);
+      border-bottom: 2px solid var(--neutral-200);
+    }
+    .comparison-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--neutral-100);
+      color: var(--neutral-700);
+      vertical-align: middle;
+    }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:hover td { background: var(--neutral-50); }
+
+    .impact-pill {
+      display: inline-block;
+      padding: 0.18rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pill-red    { background:#fee2e2; color:#c0392b; }
+    .pill-orange { background:#fff3e0; color:#d35400; }
+    .pill-green  { background:#dcfce7; color:#1e7e34; }
+    .pill-blue   { background:#dbeafe; color:#1d4ed8; }
+    .pill-gray   { background:#f3f4f6; color:#4b5563; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="globe">🌍</span> Global Ripple Effects
+    </div>
+    <ul class="navbar-nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/map">World Map</a></li>
+      <li><a href="/analysis" class="active">Analysis</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-wrapper" style="padding-top:0; padding-bottom:0;">
+      <h1>Economic Analysis</h1>
+      <p>Detailed cause-effect chains, country profiles, and historical context behind war's impact on the global economy.</p>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ============================================================
+         SECTION 1: Primary Cause-Effect Chains
+    ============================================================ -->
+    <div class="section">
+      <div class="analysis-section-header">
+        <div class="num">1</div>
+        <h2>Primary Cause-Effect Chains</h2>
+      </div>
+
+      <div class="chain-container">
+        <div class="chain-title">⛽ Oil Supply Shock Chain</div>
+        <div class="chain-wrapper">
+          <div class="chain">
+            <span class="chain-node highlight">War Begins</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Oil Fields / Routes Threatened</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Oil Supply ↓</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Oil Price ↑↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Energy Costs ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Inflation ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Cost of Living ↑</span>
+          </div>
+        </div>
+        <div class="fact-box">
+          <strong>Key Fact:</strong> The Strait of Hormuz carries approximately 20–21 million barrels of oil per day — 
+          roughly 20% of global petroleum liquids consumption. Any blockade or threat of closure sends immediate 
+          shockwaves through futures markets, often before a single barrel is actually interrupted.
+        </div>
+      </div>
+
+      <div class="chain-container">
+        <div class="chain-title">📈 Inflation Spiral Chain</div>
+        <div class="chain-wrapper">
+          <div class="chain">
+            <span class="chain-node highlight">Oil Price ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Transport Costs ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Manufacturing Costs ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Consumer Prices ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Workers Demand Higher Wages</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Wage-Price Spiral</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node neutral">Central Banks Raise Rates</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Growth Slowdown</span>
+          </div>
+        </div>
+        <div class="fact-box">
+          <strong>Key Fact:</strong> During the 1973 Arab Oil Embargo, US inflation jumped from 3.4% to 12.2% within 
+          18 months. The 2022 Russia-Ukraine war triggered inflation in the EU exceeding 10% — the highest in four decades.
+        </div>
+      </div>
+
+      <div class="chain-container">
+        <div class="chain-title">📉 Financial Market Panic Chain</div>
+        <div class="chain-wrapper">
+          <div class="chain">
+            <span class="chain-node highlight">War Escalates</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Geopolitical Uncertainty ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Equity Sell-Off</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node green">Gold / USD / Bonds ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Emerging Market Currencies ↓</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Capital Flight</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Credit Crunch Risk</span>
+          </div>
+        </div>
+        <div class="fact-box">
+          <strong>Key Fact:</strong> During the Gulf War (1990–91), the S&amp;P 500 fell ~20% from peak to trough. 
+          Gold jumped ~15%. After the invasion of Kuwait, oil prices doubled within weeks from ~$17 to over $36/barrel.
+        </div>
+      </div>
+
+      <div class="chain-container">
+        <div class="chain-title">🚢 Trade Disruption Chain</div>
+        <div class="chain-wrapper">
+          <div class="chain">
+            <span class="chain-node highlight">Conflict Zone in Shipping Lane</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Route Closures / Diversions</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Shipping Time &amp; Cost ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Supply Chain Delays</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Inventory Shortfalls</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Import Prices ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node highlight">Trade Deficit Widening</span>
+          </div>
+        </div>
+        <div class="fact-box">
+          <strong>Key Fact:</strong> When Houthi attacks on Red Sea shipping began in late 2023, 
+          container shipping rates from Asia to Europe surged over 300% within weeks, 
+          and transit times through the Cape of Good Hope added 10–14 extra days per voyage.
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================
+         SECTION 2: Country-Specific Impact Analysis
+    ============================================================ -->
+    <div class="section">
+      <div class="analysis-section-header">
+        <div class="num">2</div>
+        <h2>Country-Specific Impact Analysis</h2>
+      </div>
+
+      <div class="country-analysis-grid">
+
+        <!-- India -->
+        <div class="country-card">
+          <div class="flag">🇮🇳</div>
+          <h3>India</h3>
+          <span class="tag importer">Major Oil Importer</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            India meets ~85% of its crude oil needs through imports, making it extremely vulnerable 
+            to oil price spikes. Higher oil prices widen the current account deficit, weaken the 
+            Rupee, and directly push up fuel, transport, and food prices for 1.4 billion people.
+          </p>
+          <div class="stat-row"><span class="label">Oil Dependency</span><span class="value" style="color:var(--danger);">85% imported</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">6.5%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (High Conflict)</span><span class="value" style="color:var(--danger);">9.3 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Vulnerability</span><span class="value">Strait of Hormuz</span></div>
+        </div>
+
+        <!-- Saudi Arabia -->
+        <div class="country-card">
+          <div class="flag">🇸🇦</div>
+          <h3>Saudi Arabia</h3>
+          <span class="tag exporter">Major Oil Exporter</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            As the world's largest oil exporter and OPEC's de facto leader, Saudi Arabia directly 
+            benefits from higher oil prices. Each $1 increase in oil price adds ~$2.5 billion to 
+            Saudi government revenues annually. Conflict in the region strengthens its geopolitical leverage.
+          </p>
+          <div class="stat-row"><span class="label">Export Contribution</span><span class="value" style="color:var(--success);">~90% of revenues</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">1.2%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (Benefit)</span><span class="value" style="color:var(--success);">−8 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Risk</span><span class="value">Direct regional attack</span></div>
+        </div>
+
+        <!-- Japan -->
+        <div class="country-card">
+          <div class="flag">🇯🇵</div>
+          <h3>Japan</h3>
+          <span class="tag importer">Oil Import Dependent</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            Japan imports over 90% of its energy needs and has virtually no domestic oil reserves. 
+            A Middle East conflict is an existential energy crisis for Japan. The Yen typically 
+            weakens sharply as Japan's trade balance deteriorates, further raising import costs.
+          </p>
+          <div class="stat-row"><span class="label">Oil Dependency</span><span class="value" style="color:var(--danger);">90% imported</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">2.0%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (High Conflict)</span><span class="value" style="color:var(--danger);">9.7 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Vulnerability</span><span class="value">Persian Gulf supply</span></div>
+        </div>
+
+        <!-- Russia -->
+        <div class="country-card">
+          <div class="flag">🇷🇺</div>
+          <h3>Russia</h3>
+          <span class="tag exporter">Oil &amp; Gas Exporter</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            Russia's economy is heavily reliant on hydrocarbon exports (~60% of export revenues). 
+            Higher global oil prices offset sanctions pressure on Russian exports. However, 
+            infrastructure and geopolitical risk remain. A broader war benefits Russian oil revenues short-term.
+          </p>
+          <div class="stat-row"><span class="label">Export Contribution</span><span class="value" style="color:var(--success);">~60% hydrocarbons</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">7.5%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (Benefit)</span><span class="value" style="color:var(--success);">−5.8 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Risk</span><span class="value">Western sanctions</span></div>
+        </div>
+
+        <!-- United States -->
+        <div class="country-card">
+          <div class="flag">🇺🇸</div>
+          <h3>United States</h3>
+          <span class="tag neutral">Domestic Producer + Consumer</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            The US is both the world's largest oil producer and consumer. Domestic shale production 
+            buffers import dependency (only ~20%), but higher oil prices still fuel domestic inflation. 
+            The USD strengthens due to safe-haven flows, creating a mixed impact.
+          </p>
+          <div class="stat-row"><span class="label">Oil Dependency</span><span class="value">20% (net import residual)</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">3.5%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (High Conflict)</span><span class="value" style="color:#d35400;">5.5 / 10</span></div>
+          <div class="stat-row"><span class="label">Offset Factor</span><span class="value">USD safe-haven demand</span></div>
+        </div>
+
+        <!-- Germany (EU) -->
+        <div class="country-card">
+          <div class="flag">🇩🇪</div>
+          <h3>Germany / EU</h3>
+          <span class="tag importer">Industrial Oil Importer</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            Germany's export-led industrial economy is highly energy-intensive. High oil and gas 
+            prices directly threaten manufacturing competitiveness. The 2022 energy crisis already 
+            demonstrated how energy-dependent Europe is on Middle East and Russian supplies.
+          </p>
+          <div class="stat-row"><span class="label">Oil Dependency</span><span class="value" style="color:var(--danger);">65% imported</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">4.2%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (High Conflict)</span><span class="value" style="color:var(--danger);">7.4 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Risk</span><span class="value">Industrial competitiveness</span></div>
+        </div>
+
+        <!-- Pakistan -->
+        <div class="country-card">
+          <div class="flag">🇵🇰</div>
+          <h3>Pakistan</h3>
+          <span class="tag importer">High Vulnerability</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            Pakistan already faces one of the highest inflation rates globally. Oil price surges 
+            further strain its already limited foreign exchange reserves, risk IMF programme 
+            conditions, and could trigger a balance of payments crisis in high-conflict scenarios.
+          </p>
+          <div class="stat-row"><span class="label">Oil Dependency</span><span class="value" style="color:var(--danger);">80% imported</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value" style="color:var(--danger);">28%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (High Conflict)</span><span class="value" style="color:var(--danger);">9.6 / 10</span></div>
+          <div class="stat-row"><span class="label">Primary Risk</span><span class="value">FX reserve depletion</span></div>
+        </div>
+
+        <!-- Norway -->
+        <div class="country-card">
+          <div class="flag">🇳🇴</div>
+          <h3>Norway</h3>
+          <span class="tag exporter">Major Oil Exporter</span>
+          <p style="font-size:0.83rem; color:var(--neutral-500); margin-bottom:0.75rem;">
+            Norway operates the world's largest sovereign wealth fund (Government Pension Fund Global) 
+            funded almost entirely by oil revenues. Each oil price spike directly inflates the fund's 
+            inflows. Norway's economy and Krone strengthen significantly during supply shocks.
+          </p>
+          <div class="stat-row"><span class="label">Export Contribution</span><span class="value" style="color:var(--success);">~95% energy sector</span></div>
+          <div class="stat-row"><span class="label">Base Inflation</span><span class="value">3.3%</span></div>
+          <div class="stat-row"><span class="label">Impact Score (Benefit)</span><span class="value" style="color:var(--success);">−9 / 10</span></div>
+          <div class="stat-row"><span class="label">Key Asset</span><span class="value">$1.7T Sovereign Wealth Fund</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================
+         SECTION 3: Historical Precedents
+    ============================================================ -->
+    <div class="section">
+      <div class="analysis-section-header">
+        <div class="num">3</div>
+        <h2>Historical Precedents</h2>
+      </div>
+
+      <div class="card">
+        <p style="margin-bottom:1.25rem; font-size:0.88rem;">
+          Real-world conflicts confirm the simulation model's economic assumptions. These events 
+          shaped our understanding of commodity shocks, market reactions, and geopolitical risk premiums.
+        </p>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Conflict / Event</th>
+              <th>Years</th>
+              <th>Oil Price Impact</th>
+              <th>Inflation Effect</th>
+              <th>Stock Market</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Arab Oil Embargo</strong></td>
+              <td>1973–74</td>
+              <td>↑ 400% ($3 → $12/bbl)</td>
+              <td>US CPI: 3.2% → 12.2%</td>
+              <td>S&amp;P 500: −48%</td>
+              <td><span class="impact-pill pill-red">Critical</span></td>
+            </tr>
+            <tr>
+              <td><strong>Iran-Iraq War</strong></td>
+              <td>1980–88</td>
+              <td>↑ 150% (1980 peak)</td>
+              <td>Global recession triggered</td>
+              <td>Prolonged bear market</td>
+              <td><span class="impact-pill pill-red">Severe</span></td>
+            </tr>
+            <tr>
+              <td><strong>Gulf War (Iraq-Kuwait)</strong></td>
+              <td>1990–91</td>
+              <td>↑ 100% ($17 → $36/bbl)</td>
+              <td>US recession, CPI spike</td>
+              <td>S&amp;P 500: −20%</td>
+              <td><span class="impact-pill pill-orange">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>Iraq War</strong></td>
+              <td>2003</td>
+              <td>↑ 30% temporary spike</td>
+              <td>Moderate, contained</td>
+              <td>Rally after initial dip</td>
+              <td><span class="impact-pill pill-orange">Moderate</span></td>
+            </tr>
+            <tr>
+              <td><strong>Russia-Ukraine War</strong></td>
+              <td>2022–</td>
+              <td>↑ 60% ($80 → $130/bbl)</td>
+              <td>EU inflation: 10%+</td>
+              <td>DAX: −35% from peak</td>
+              <td><span class="impact-pill pill-red">Severe</span></td>
+            </tr>
+            <tr>
+              <td><strong>Red Sea Houthi Attacks</strong></td>
+              <td>2023–24</td>
+              <td>↑ 10–15% on routes</td>
+              <td>Shipping costs +300%</td>
+              <td>Sectoral volatility</td>
+              <td><span class="impact-pill pill-orange">Significant</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================
+         SECTION 4: Sector-by-Sector Impact Table
+    ============================================================ -->
+    <div class="section">
+      <div class="analysis-section-header">
+        <div class="num">4</div>
+        <h2>Sector-by-Sector Impact Assessment</h2>
+      </div>
+
+      <div class="card">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Low Conflict</th>
+              <th>Medium Conflict</th>
+              <th>High Conflict</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>✈️ Airlines</strong></td>
+              <td><span class="impact-pill pill-orange">Mild Stress</span></td>
+              <td><span class="impact-pill pill-red">Severe Loss</span></td>
+              <td><span class="impact-pill pill-red">Critical</span></td>
+              <td>Jet fuel = 25–35% of operating costs</td>
+            </tr>
+            <tr>
+              <td><strong>🛢️ Oil &amp; Gas</strong></td>
+              <td><span class="impact-pill pill-green">Profitable</span></td>
+              <td><span class="impact-pill pill-green">Highly Profitable</span></td>
+              <td><span class="impact-pill pill-green">Windfall</span></td>
+              <td>Revenue directly tied to oil price</td>
+            </tr>
+            <tr>
+              <td><strong>🏭 Manufacturing</strong></td>
+              <td><span class="impact-pill pill-orange">Cost pressure</span></td>
+              <td><span class="impact-pill pill-red">Margin squeeze</span></td>
+              <td><span class="impact-pill pill-red">Crisis</span></td>
+              <td>Energy-intensive, supply chain disruption</td>
+            </tr>
+            <tr>
+              <td><strong>🥇 Gold / Precious Metals</strong></td>
+              <td><span class="impact-pill pill-green">Moderate gain</span></td>
+              <td><span class="impact-pill pill-green">Strong gain</span></td>
+              <td><span class="impact-pill pill-green">Surge</span></td>
+              <td>Safe-haven demand spikes with uncertainty</td>
+            </tr>
+            <tr>
+              <td><strong>🏦 Banking / Finance</strong></td>
+              <td><span class="impact-pill pill-gray">Cautious</span></td>
+              <td><span class="impact-pill pill-orange">Elevated NPAs</span></td>
+              <td><span class="impact-pill pill-red">Systemic risk</span></td>
+              <td>Higher rates + defaults from energy sector stress</td>
+            </tr>
+            <tr>
+              <td><strong>🌾 Agriculture / Food</strong></td>
+              <td><span class="impact-pill pill-orange">Cost increase</span></td>
+              <td><span class="impact-pill pill-red">Food inflation</span></td>
+              <td><span class="impact-pill pill-red">Crisis</span></td>
+              <td>Fertiliser (gas-based) + logistics cost spike</td>
+            </tr>
+            <tr>
+              <td><strong>🔋 Renewable Energy</strong></td>
+              <td><span class="impact-pill pill-green">Competitive edge</span></td>
+              <td><span class="impact-pill pill-green">Policy push</span></td>
+              <td><span class="impact-pill pill-green">Accelerated demand</span></td>
+              <td>High oil prices make alternatives more attractive</td>
+            </tr>
+            <tr>
+              <td><strong>🚢 Shipping / Logistics</strong></td>
+              <td><span class="impact-pill pill-orange">Route stress</span></td>
+              <td><span class="impact-pill pill-red">Rate surge</span></td>
+              <td><span class="impact-pill pill-red">Systemic disruption</span></td>
+              <td>War-risk insurance + fuel + re-routing costs</td>
+            </tr>
+            <tr>
+              <td><strong>🛡️ Defence</strong></td>
+              <td><span class="impact-pill pill-green">Orders rise</span></td>
+              <td><span class="impact-pill pill-green">Contract boom</span></td>
+              <td><span class="impact-pill pill-green">Massive expansion</span></td>
+              <td>Government defence budgets surge during conflict</td>
+            </tr>
+            <tr>
+              <td><strong>💻 Technology</strong></td>
+              <td><span class="impact-pill pill-gray">Neutral</span></td>
+              <td><span class="impact-pill pill-orange">Supply chain risk</span></td>
+              <td><span class="impact-pill pill-red">Semiconductor crisis</span></td>
+              <td>Chip production geography (Taiwan, Korea) exposed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================
+         SECTION 5: War Escalation Timeline
+    ============================================================ -->
+    <div class="section">
+      <div class="analysis-section-header">
+        <div class="num">5</div>
+        <h2>Economic Response Timeline</h2>
+      </div>
+
+      <div class="card">
+        <p style="font-size:0.88rem; margin-bottom:1.5rem;">
+          Economic shocks from armed conflict do not all occur simultaneously. Different mechanisms 
+          activate at different speeds — from immediate futures market reactions to long-term 
+          structural changes in trade and energy policy.
+        </p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>Hour 0–48: Immediate Futures Market Reaction</h4>
+            <p>Oil futures spike 10–25% on outbreak news. Stock markets sell off. Gold and US Treasuries surge as safe-haven flows begin. Currency volatility spikes.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Week 1–2: Shipping Route Reassessment</h4>
+            <p>Tanker operators and shippers begin rerouting vessels away from conflict zones. War-risk insurance premiums multiply. First cargo delays appear in supply chains.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Week 2–6: Petrol Pump Price Rise</h4>
+            <p>Retail fuel prices in consumer markets reflect the higher crude cost. Transport, logistics, and aviation begin reporting margin erosion. Central banks hold emergency meetings.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Month 2–3: Consumer Price Inflation</h4>
+            <p>Supermarket food and utility bills begin to climb as higher transport and energy costs work their way into consumer price indices. Wage demands accelerate.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Month 3–6: Central Bank Policy Response</h4>
+            <p>Central banks face the classic wartime dilemma — raise rates to fight inflation (slowing growth) or hold/cut to support the economy. Emerging market central banks act first to defend currencies.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Month 6–18: Structural Economic Shift</h4>
+            <p>Countries begin long-term energy diversification plans. Defence budgets increase as a % of GDP. Trade route realignment becomes permanent. Sanctions regimes reshape global commodity flows.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Year 2–5: New Geopolitical Order</h4>
+            <p>Currency reserve shifts (de-dollarisation attempts), new energy partnerships, reshoring of critical supply chains, and permanent military alliances reshape the global economic architecture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="section">
+      <div class="card text-center" style="padding: 2.5rem 2rem; background: var(--primary); border: none;">
+        <h2 style="color:#fff; margin-bottom:0.6rem;">Run the Simulation</h2>
+        <p style="color:rgba(255,255,255,0.72); margin-bottom:1.4rem;">See these mechanisms visualised in real-time on the Dashboard and World Map.</p>
+        <div class="flex gap-2" style="justify-content:center; flex-wrap:wrap;">
+          <a href="/dashboard" class="btn btn-white">→ Dashboard</a>
+          <a href="/map" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:#fff;">→ World Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .page-wrapper -->
+
+  <footer class="footer">
+    <strong>Global Ripple Effects</strong> &mdash; War Impact on World Economy &bull; Simulation Platform &bull; 2025
+  </footer>
+
+</body>
+</html>

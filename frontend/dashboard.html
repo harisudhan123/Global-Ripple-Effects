@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Global Ripple Effects</title>
+  <meta name="description" content="Interactive simulation dashboard showing oil prices, inflation, stock market trends and trade disruption levels under different conflict scenarios." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="globe">🌍</span> Global Ripple Effects
+    </div>
+    <ul class="navbar-nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/dashboard" class="active">Dashboard</a></li>
+      <li><a href="/map">World Map</a></li>
+      <li><a href="/analysis">Analysis</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-wrapper" style="padding-top:0; padding-bottom:0;">
+      <h1>Simulation Dashboard</h1>
+      <p>Select a conflict level to dynamically update all metrics, charts, and impact assessments.</p>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- A) Scenario Selection -->
+    <div class="section">
+      <div class="section-title">Conflict Scenario</div>
+      <div class="section-desc">Choose the intensity of the conflict. All charts and metrics update instantly.</div>
+
+      <div class="scenario-buttons" id="scenarioButtons">
+        <button class="scenario-btn" data-level="low"    id="btn-low">🟢 Low Conflict</button>
+        <button class="scenario-btn active" data-level="medium" id="btn-medium">🟡 Medium Conflict</button>
+        <button class="scenario-btn" data-level="high"   id="btn-high">🔴 High Conflict</button>
+      </div>
+
+      <div class="scenario-banner medium mt-2" id="scenarioBanner">
+        <strong id="bannerTitle">Medium Conflict:</strong>
+        <span id="bannerDesc">Active armed conflict disrupting key shipping lanes and oil routes.</span>
+      </div>
+    </div>
+
+    <!-- B) Key Metrics Cards -->
+    <div class="section">
+      <div class="section-title">Key Economic Indicators</div>
+      <div class="section-desc">Real-time metrics derived from the selected conflict scenario.</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">🛢️ Oil Price (Brent)</div>
+          <div class="metric-value" id="metricOil">$100</div>
+          <div class="metric-sub">Per barrel (USD)</div>
+          <div class="metric-change up" id="metricOilChange">↑ +25% vs baseline</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">📈 Global Avg. Inflation</div>
+          <div class="metric-value" id="metricInflation">6.6%</div>
+          <div class="metric-sub">Weighted avg. across regions</div>
+          <div class="metric-change up" id="metricInflationChange">↑ High pressure</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">🚢 Trade Disruption</div>
+          <div class="metric-value" id="metricTrade">28%</div>
+          <div class="metric-sub">Global trade volume impacted</div>
+          <div class="metric-change up" id="metricTradeChange">↑ Shipping lane constraints</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">📊 Market Sentiment</div>
+          <div class="metric-value" id="metricSentiment" style="font-size:1.4rem;">Bearish</div>
+          <div class="metric-sub">Investor confidence level</div>
+          <div class="metric-change up" id="metricSentimentChange">↑ Risk-off mode</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C) Charts -->
+    <div class="section">
+      <div class="section-title">Economic Charts</div>
+      <div class="section-desc">Visual representation of oil price trends, inflation comparison, and stock index performance.</div>
+
+      <div class="grid-2 mb-3">
+        <!-- Oil Price Trend -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🛢️ Oil Price Trend (Monthly)</span>
+            <span class="badge badge-blue" id="oilChartLabel">$100/bbl</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="oilChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Inflation Comparison -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📈 Inflation Comparison</span>
+            <span class="badge badge-red">% Annual</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="inflationChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock Indices -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📉 Stock Indices Performance (6-Month)</span>
+          <span class="badge badge-yellow" id="stockLabel">Medium Conflict</span>
+        </div>
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="stockChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- D) Winners vs Losers -->
+    <div class="section">
+      <div class="section-title">Winners &amp; Losers</div>
+      <div class="section-desc">How different economic actors are positioned when oil supply is disrupted by conflict.</div>
+
+      <div class="wl-grid">
+        <!-- Winners -->
+        <div class="wl-card winners">
+          <div class="wl-header">
+            <span class="wl-icon">🏆</span>
+            <h3>Winners — Beneficiaries of Conflict</h3>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🛢️</div>
+            <div class="wl-item-body">
+              <h4>Oil Exporting Countries</h4>
+              <p>Saudi Arabia, UAE, Norway, Iraq, Russia, and Canada see surging export revenues as oil prices spike. Their sovereign wealth funds and currencies strengthen.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🥇</div>
+            <div class="wl-item-body">
+              <h4>Gold &amp; Precious Metal Investors</h4>
+              <p>Gold is a classic safe-haven asset. During geopolitical crises, capital flows into gold, driving prices up 10–25% as investors seek store-of-value security.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🛡️</div>
+            <div class="wl-item-body">
+              <h4>Defence &amp; Arms Manufacturers</h4>
+              <p>Companies like Lockheed Martin, BAE Systems, and Raytheon see surging government contracts and rising stock valuations during armed conflicts.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🔋</div>
+            <div class="wl-item-body">
+              <h4>Renewable Energy Investors</h4>
+              <p>High oil prices accelerate the economic case for solar, wind, and EVs. Long-term investment flows and government mandates favour green energy players.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Losers -->
+        <div class="wl-card losers">
+          <div class="wl-header">
+            <span class="wl-icon">📉</span>
+            <h3>Losers — Most Negatively Impacted</h3>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🛬</div>
+            <div class="wl-item-body">
+              <h4>Airlines &amp; Aviation</h4>
+              <p>Jet fuel (aviation kerosene) is directly tied to oil prices. Airlines face margin collapse. No-fly zones over conflict regions add re-routing costs and delays.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🏭</div>
+            <div class="wl-item-body">
+              <h4>Manufacturing &amp; Heavy Industry</h4>
+              <p>Energy-intensive manufacturers (steel, cement, chemicals) face surging input costs. Countries like India, Japan, and South Korea with high oil dependency suffer most.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🌾</div>
+            <div class="wl-item-body">
+              <h4>Oil Importing Nations (Emerging Markets)</h4>
+              <p>India, Pakistan, Turkey, and South Korea face runaway import bills, currency depreciation, widening current account deficits, and accelerated domestic inflation.</p>
+            </div>
+          </div>
+          <div class="wl-item">
+            <div class="wl-item-icon">🚚</div>
+            <div class="wl-item-body">
+              <h4>Logistics &amp; Shipping Companies</h4>
+              <p>Route diversions, higher fuel costs, insurance premiums on war-risk shipping, and blockaded ports translate to massively higher operating costs and delivery delays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inflation by Country Table -->
+    <div class="section">
+      <div class="section-title">Country-Level Inflation Impact</div>
+      <div class="section-desc">Projected inflation rates under the currently selected conflict scenario.</div>
+      <div class="card">
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+          <thead>
+            <tr style="background: var(--neutral-100);">
+              <th style="text-align:left; padding:0.65rem 1rem; color:var(--neutral-500); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--neutral-200);">Country</th>
+              <th style="text-align:left; padding:0.65rem 1rem; color:var(--neutral-500); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--neutral-200);">Type</th>
+              <th style="text-align:right; padding:0.65rem 1rem; color:var(--neutral-500); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--neutral-200);">Oil Dependency</th>
+              <th style="text-align:right; padding:0.65rem 1rem; color:var(--neutral-500); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--neutral-200);">Projected Inflation</th>
+              <th style="text-align:right; padding:0.65rem 1rem; color:var(--neutral-500); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--neutral-200);">Impact Score</th>
+            </tr>
+          </thead>
+          <tbody id="countryTableBody">
+            <tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--neutral-400);">Loading data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end .page-wrapper -->
+
+  <footer class="footer">
+    <strong>Global Ripple Effects</strong> &mdash; War Impact on World Economy &bull; Simulation Platform &bull; 2025
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    initDashboard();
+  </script>
+</body>
+</html>
